@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Management Application</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Academic Management Application</h1>
+      <p>Teacher, Student, Parent communication and academic tracking</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>System Explanation</h2>
+        <p>
+          The Academic Management Application improves communication and academic tracking between teachers, students,
+          and parents. It supports semester planning, attendance monitoring, notifications, student support, timetable
+          access, and automatic report generation.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Select Role</h2>
+        <div class="tabs">
+          <button class="tab-btn active" data-role="teacherPanel">Teacher Panel</button>
+          <button class="tab-btn" data-role="studentPanel">Student Panel</button>
+          <button class="tab-btn" data-role="parentPanel">Parent View</button>
+        </div>
+      </section>
+
+      <section id="teacherPanel" class="role-panel active">
+        <section class="card">
+          <h2>Teacher Dashboard</h2>
+          <p>Upload plans/materials/assignments, mark attendance, reply to queries, manage timetable, and generate reports.</p>
+        </section>
+
+        <section class="card">
+          <h3>Semester Planning Module</h3>
+          <div class="grid">
+            <form id="lessonPlanForm">
+              <h4>Upload Lesson Plan</h4>
+              <input type="date" name="date" required />
+              <input type="text" name="topic" placeholder="Topic" required />
+              <textarea name="description" placeholder="Description"></textarea>
+              <button type="submit">Save Lesson Plan</button>
+            </form>
+
+            <form id="materialForm">
+              <h4>Upload Study Material</h4>
+              <input type="date" name="date" required />
+              <input type="text" name="title" placeholder="Title" required />
+              <textarea name="description" placeholder="Description"></textarea>
+              <input type="url" name="link" placeholder="Material URL" />
+              <button type="submit">Save Material</button>
+            </form>
+
+            <form id="assignmentForm">
+              <h4>Upload Assignment</h4>
+              <input type="date" name="date" required />
+              <input type="text" name="title" placeholder="Title" required />
+              <textarea name="description" placeholder="Description"></textarea>
+              <label>Due Date</label>
+              <input type="date" name="dueDate" />
+              <button type="submit">Save Assignment</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Attendance Module</h3>
+          <p class="formula">Attendance % = (Present Days / Total Classes) x 100</p>
+          <form id="attendanceForm" class="inline-form"></form>
+          <div id="attendanceStats"></div>
+        </section>
+
+        <section class="card">
+          <h3>Student Support Module (Chat)</h3>
+          <form id="chatForm" class="inline-form"></form>
+          <div id="chatList" class="list"></div>
+        </section>
+
+        <section class="card">
+          <h3>Timetable Module</h3>
+          <form id="timetableForm" class="inline-form">
+            <select name="day" required>
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+            </select>
+            <input type="time" name="startTime" required />
+            <input type="time" name="endTime" required />
+            <input type="text" name="subject" placeholder="Subject" required />
+            <input type="text" name="classroom" placeholder="Classroom" required />
+            <button type="submit">Add Slot</button>
+          </form>
+          <div id="timetableList" class="list"></div>
+        </section>
+
+        <section class="card">
+          <h3>Record Management Module</h3>
+          <button id="refreshRecordBtn">Generate / Refresh Record Sheet</button>
+          <pre id="recordSheet"></pre>
+        </section>
+      </section>
+
+      <section id="studentPanel" class="role-panel">
+        <section class="card">
+          <h2>Student Dashboard</h2>
+          <p>View uploaded content, check attendance percentage, ask doubts, and track timetable/classrooms.</p>
+        </section>
+
+        <section class="card">
+          <h3>Study Materials</h3>
+          <div id="studentMaterials" class="list"></div>
+        </section>
+
+        <section class="card">
+          <h3>Assignments</h3>
+          <div id="studentAssignments" class="list"></div>
+        </section>
+
+        <section class="card">
+          <h3>Attendance Overview</h3>
+          <div id="studentAttendance" class="list"></div>
+        </section>
+
+        <section class="card">
+          <h3>Timetable and Classroom Details</h3>
+          <div id="studentTimetable" class="list"></div>
+        </section>
+      </section>
+
+      <section id="parentPanel" class="role-panel">
+        <section class="card">
+          <h2>Parent View</h2>
+          <p>Monitor student attendance and receive absence / low-attendance alerts.</p>
+        </section>
+
+        <section class="card">
+          <h3>Attendance Overview</h3>
+          <div id="parentAttendance" class="list"></div>
+        </section>
+
+        <section class="card">
+          <h3>Notification Module</h3>
+          <div id="notificationsList" class="list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
